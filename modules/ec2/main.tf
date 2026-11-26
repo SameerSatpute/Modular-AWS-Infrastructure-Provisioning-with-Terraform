@@ -20,6 +20,7 @@ resource "aws_instance" "new_infra" {
   root_block_device {
     volume_size = each.value.volume_size
     volume_type = each.value.volume_type
+    encrypted   = true
   }
 
   tags = {
