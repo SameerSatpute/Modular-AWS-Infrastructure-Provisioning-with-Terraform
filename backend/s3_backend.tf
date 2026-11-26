@@ -18,6 +18,10 @@ resource "aws_s3_bucket" "s3_statelock" {
   tags = {
     Name = "statelockfilebucketfordevinfra"
   }
+  
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_s3_bucket_ownership_controls" "acl" {
